@@ -14,7 +14,6 @@ function generate(){const priorities=[...document.querySelectorAll('input[name="
 const $=id=>document.getElementById(id),pages=[...document.querySelectorAll('section')],heading=document.querySelector('.hero h2')
 let step=0
 const stages=[...document.querySelectorAll('nav button')]
-$('about').onclick=$('meet').onclick=()=>$('profile').showModal()
 function ready(){
  if($('exam').value.trim())return true
  show(0)
