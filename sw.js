@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kyouzai-concierge-v4-2-books-audit1';
+const CACHE_NAME = 'kyouzai-concierge-v4-2-books-audit1-guide1';
 const CORE_ASSETS = ['./answers.js', './index.html','./app.js','./books.png','./manifest.webmanifest','./icon.svg','./kotora-192.png','./kotora-512.png'];
 const scope = self.registration.scope;
 const assets = new Set(CORE_ASSETS.map(path => new URL(path, scope).href));
