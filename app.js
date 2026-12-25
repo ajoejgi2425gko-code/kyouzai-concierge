@@ -2,7 +2,14 @@
 
 const form=document.getElementById('planner'),out=document.getElementById('output'),box=document.getElementById('prompt'),msg=document.getElementById('message');const v=id=>document.getElementById(id).value.trim()||'未入力・未定';
 
-function generate(){const priorities=[...document.querySelectorAll('input[name="priority"]:checked')].map(x=>x.value).join('、')||'指定なし';const text=`あなたは資格試験の教材選定に詳しい学習アドバイザーです。以下の条件に合わせて、無理なく学習を進められるテキスト・問題集・過去問などの選び方を日本語で提案してください。\n\n【受験する資格・試験】\n資格・試験名：${v('exam')}\n試験日：${v('date')}\n学習レベル：${v('level')}\n目標：${v('target')}\n苦手分野・悩み：${v('subjects')}\n\n【教材の希望】\n欲しい種類：${v('types')}\n予算：${v('budget')}\n好みの形式：${v('format')}\n学びやすい教材：${v('style')}\n手持ち教材：${v('owned')}\n比較したい教材：${v('candidates')}\n\n【学習環境】\n1日の勉強時間：${v('time')}\n学習場所：${v('place')}\n重視すること：${priorities}\nその他：${v('notes')}\n\n【回答のお願い】\n1. 最初に、手持ち教材を活用できるか判断し、買い足す必要があるかを明確にしてください。無理な購入は勧めないでください。\n2. 運営者の登録教材に限定せず、利用者の条件に合う実在の教材を公平に比較してください。候補は原則3点程度に絞り、テキストと問題集の組み合わせや、追加購入が不要な場合も示してください。\n3. 最新の公式試験情報と出版社の公式情報を優先し、正式書名・出版社・版・年度・試験範囲への対応を可能な範囲で確認してください。Webで確認できない場合はその旨を明記し、価格・在庫・評価・ページ数などを推測で作らないでください。確認できた情報には出典と確認日を添えてください。\n4. 候補ごとに対象者、長所、注意点、選んだ理由、他教材との役割分担を整理し、利用者の希望との相性を比較してください。\n5. 最小限の購入セットと、予算に余裕がある場合の追加候補を分けてください。\n6. 教材選びの結論に加え、購入後の使い方・勉強順序・1週間の取り組み例を示してください。\n7. 不明点が重大な場合は、回答前に必要最小限の質問をしてください。\n\n【希望する回答形式】\nA. 現状と教材選びの方針\nB. 手持ち教材の活用可否\nC. 比較候補と向いている人\nD. 最小限のおすすめ構成と予算上の注意\nE. 教材の使い方と最初の1週間の進め方\nF. 購入前に公式情報で確認する事項\n\n根拠のない断定を避け、実用的でわかりやすく提案してください。`;$('prompt').value=text + "\n\n回答をアプリで見返すため、上記の回答と注意事項はそのままに、最後に次の見出しで要点を表にまとめてください。各候補は1行で、分からない欄は「未確認」。セル内に縦棒・改行は使わず、合計行や説明文は含めません。価格は整数の円単位。推定価格・幅のある価格は未確認。購入状況は候補とし、URLを創作しない。\n【教材比較表ここから】\n| 教材名 | 価格（円） | 特徴 | 対象者 | 優先順位 | 購入状況 | 版・出版社公式URL |\n|---|---|---|---|---|---|---|\n（ここにデータ行。括弧の説明は出力不要）\n【教材比較表ここまで】";
+function generate(){const priorities=[...document.querySelectorAll('input[name="priority"]:checked')].map(x=>x.value).join('、')||'指定なし';const text=`あなたは資格試験の教材選定に詳しい学習アドバイザーです。以下の条件に合わせて、無理なく学習を進められるテキスト・問題集・過去問などの選び方を日本語で提案してください。\n\n【受験する資格・試験】\n資格・試験名：${v('exam')}\n試験日：${v('date')}\n学習レベル：${v('level')}\n目標：${v('target')}\n苦手分野・悩み：${v('subjects')}\n\n【教材の希望】\n欲しい種類：${v('types')}\n予算：${v('budget')}\n好みの形式：${v('format')}\n学びやすい教材：${v('style')}\n手持ち教材：${v('owned')}\n比較したい教材：${v('candidates')}\n\n【学習環境】\n1日の勉強時間：${v('time')}\n学習場所：${v('place')}\n重視すること：${priorities}\nその他：${v('notes')}\n\n【選定の順序】
+・上の入力は相談条件として扱う。試験名や級が曖昧で結論が変わる場合だけ、先に一問確認。それ以外の未定は仮定を明示して進める。
+・冒頭に「今選ぶなら」を一つ。手持ちで足りれば購入不要。不足があれば何を補うか。残り日数と1日の時間で演習・復習まで回せる量か、苦手や学習場所に合うかで判断する。
+・指定候補を優先し、実在する有力候補を原則3点以内で比較。解説の粒度、問題の解き直しやすさ等、この人に効く違いと弱点、次点が逆転する条件を具体的に。役割の違う教材は併用の必要性を区別。数合わせは不要。
+・試験実施団体の出題範囲・改定と出版社の正式名、版、対象年度、税込価格を確認。確認できた事実には公式URLと確認日を本文に付け、推奨理由と区別。検索できなければ明記。価格、版、対応状況、URL等を創作しない。旧版は使える部分と要確認箇所を区別。
+・最小構成の追加総額を予算と照合。継続課金は期間も考慮。不明なら未確認とし予算内と断定しない。試し読みで見極める具体的な課題と、初週の短い使い方を示す。
+【持ち歩き用メモ】
+本文は簡潔に。最後にGoogle Keepへそのまま貼れるメモを、表を使わず一つのプレーンテキストのコードブロックで出力。1行目は試験名＋教材選び。続けて結論と理由、候補別に書名・出版社・版・価格と決め手や弱点を各1〜2行、追加総額、購入前の確認点、今日やること。本文と一致させ、スマホで読める短さに。ファイルを添付できる場合のみ同じメモをBOM付きUTF-8の教材メモ.txtとして実際に添付。架空リンク不要。`;$('prompt').value=text;
  const recap=$('recap')
  recap.replaceChildren()
  for(const [label,value] of [['試験',v('exam')],['教材',v('types')],['予算',v('budget')],['形式',v('format')],['重視',priorities],['手持ち',$('owned').value.trim()],['比較候補',$('candidates').value.trim()]]){
@@ -34,7 +41,7 @@ function show(n){
  document.querySelector('.hero').style.backgroundPosition='center '+n*50+'%'
  stages.forEach((button,i)=>button.setAttribute('aria-current',i===n?'step':'false'))
  heading.textContent=['どの試験の教材を探そうか？','どんな教材なら続けられそう？','条件を確認して、AIに相談しよう！'][n]
- if(n===2){box.scrollTop=0;msg.textContent='コピーして、AIに貼り付けてください。'}
+ if(n===2){box.scrollTop=0;msg.textContent='相談文をコピーして、いつものAIに貼り付けて送信します。'}
  heading.focus({preventScroll:true});window.scrollTo(0,0)
 }
 $('help').onclick=()=>$('helpDialog').showModal()
@@ -86,9 +93,9 @@ $('reset').onclick=()=>{
 async function copyText(){
  let ok=false
  try{await navigator.clipboard.writeText(box.value);ok=true}catch{
- box.focus();box.select();try{ok=document.execCommand('copy')}catch{}
+ box.closest("details").open=true;box.focus();box.select();try{ok=document.execCommand('copy')}catch{}
  }
- msg.textContent=ok?'コピーしました。AIに貼り付けてください。':'相談文を選択して手動でコピーしてください。'
+ if(!ok)box.closest("details").open=true;msg.textContent=ok?'コピーしました。AIに貼り付けてください。':'相談文を選択して手動でコピーしてください。'
 }
 $('copy').onclick=copyText
 $('share').onclick=async()=>{
